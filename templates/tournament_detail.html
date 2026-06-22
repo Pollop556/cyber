@@ -1,0 +1,175 @@
+<!-- tournament_detail.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 110px; padding-bottom: 80px;">
+  <div class="container">
+
+    <!-- Хлебные крошки -->
+    <div class="tdetail-breadcrumb">
+      <a href="/" class="tdetail-breadcrumb-link"><i class="bi bi-house-fill"></i> Главная</a>
+      <span class="tdetail-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+      <a href="/tournaments" class="tdetail-breadcrumb-link">Турниры</a>
+      <span class="tdetail-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+      <span class="tdetail-breadcrumb-cur">{{ tour.title }}</span>
+    </div>
+
+    <div class="row g-4 mt-1">
+
+      <!-- Левая колонка: основная инфо -->
+      <div class="col-lg-8">
+
+        <!-- Обложка -->
+        <div class="tdetail-cover">
+          {% if tour.image %}
+            <img src="{{ tour.image }}" alt="{{ tour.title }}" class="tdetail-cover-img">
+          {% else %}
+            <div class="tdetail-cover-placeholder">
+              {% if tour.game == 'Dota 2' %}🎮{% else %}🔫{% endif %}
+            </div>
+          {% endif %}
+          <div class="tdetail-cover-overlay">
+            <span class="tdetail-cover-game">{{ tour.game }}</span>
+            <span class="tdetail-cover-mode">{{ tour.mode }}</span>
+          </div>
+          <span class="tdetail-cover-status tdetail-status-{{ tour.status }}">
+            {% if tour.status == 'upcoming' %}<i class="bi bi-clock"></i> Скоро
+            {% elif tour.status == 'active' %}<i class="bi bi-lightning-fill"></i> Активный
+            {% elif tour.status == 'finished' %}<i class="bi bi-check-circle"></i> Завершён
+            {% else %}<i class="bi bi-x-circle"></i> Отменён{% endif %}
+          </span>
+        </div>
+
+        <!-- Заголовок и описание -->
+        <div class="tdetail-main">
+          <h1 class="tdetail-title">{{ tour.title }}</h1>
+
+          {% if tour.description %}
+          <div class="tdetail-description">
+            <div class="tdetail-section-label"><i class="bi bi-file-text"></i> Описание</div>
+            <p class="tdetail-desc-text">{{ tour.description }}</p>
+          </div>
+          {% endif %}
+
+          <!-- Детали -->
+          <div class="tdetail-details-grid">
+            <div class="tdetail-detail-item">
+              <div class="tdetail-detail-icon"><i class="bi bi-controller"></i></div>
+              <div class="tdetail-detail-body">
+                <div class="tdetail-detail-label">Игра</div>
+                <div class="tdetail-detail-val">{{ tour.game }}</div>
+              </div>
+            </div>
+            <div class="tdetail-detail-item">
+              <div class="tdetail-detail-icon"><i class="bi bi-people-fill"></i></div>
+              <div class="tdetail-detail-body">
+                <div class="tdetail-detail-label">Режим</div>
+                <div class="tdetail-detail-val">{{ tour.mode }}</div>
+              </div>
+            </div>
+            {% if tour.start_date %}
+            <div class="tdetail-detail-item">
+              <div class="tdetail-detail-icon"><i class="bi bi-calendar3"></i></div>
+              <div class="tdetail-detail-body">
+                <div class="tdetail-detail-label">Дата проведения</div>
+                <div class="tdetail-detail-val">{{ tour.start_date.strftime('%d.%m.%Y в %H:%M') }} МСК</div>
+              </div>
+            </div>
+            {% endif %}
+            {% if tour.host %}
+            <div class="tdetail-detail-item">
+              <div class="tdetail-detail-icon"><i class="bi bi-person-badge-fill"></i></div>
+              <div class="tdetail-detail-body">
+                <div class="tdetail-detail-label">Организатор</div>
+                <div class="tdetail-detail-val">{{ tour.host }}</div>
+              </div>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Правая колонка: боковая панель -->
+      <div class="col-lg-4">
+
+        <!-- Карточка создателя -->
+        <div class="tdetail-sidebar-card">
+          <div class="tdetail-sidebar-label"><i class="bi bi-shield-fill-check"></i> Администратор турнира</div>
+          <div class="tdetail-creator">
+            {% if tour.creator_avatar %}
+              <img src="{{ tour.creator_avatar }}" alt="{{ tour.creator_name }}" class="tdetail-creator-avatar">
+            {% else %}
+              <div class="tdetail-creator-avatar-placeholder"><i class="bi bi-person-fill"></i></div>
+            {% endif %}
+            <div class="tdetail-creator-info">
+              <div class="tdetail-creator-name">{{ tour.creator_name }}</div>
+              <div class="tdetail-creator-role">Администратор CyberArena</div>
+            </div>
+          </div>
+          {% if tour.creator_steam_id %}
+          <a href="https://steamcommunity.com/profiles/{{ tour.creator_steam_id }}"
+             target="_blank" rel="noopener"
+             class="tdetail-steam-link">
+            <i class="bi bi-steam"></i> Профиль в Steam
+          </a>
+          {% endif %}
+        </div>
+
+        <!-- Ссылка для участия -->
+        <div class="tdetail-sidebar-card">
+          <div class="tdetail-sidebar-label"><i class="bi bi-link-45deg"></i> Ссылка-приглашение</div>
+          <div class="tdetail-invite-wrap">
+            <input type="text" class="tdetail-invite-input" id="inviteLink"
+                   value="{{ request.url }}" readonly>
+            <button type="button" class="tdetail-copy-btn" onclick="copyInvite()" id="copyBtn">
+              <i class="bi bi-clipboard"></i>
+            </button>
+          </div>
+          <p class="tdetail-invite-hint">Поделитесь ссылкой с друзьями, чтобы пригласить их в турнир.</p>
+        </div>
+
+        <!-- Статус турнира -->
+        <div class="tdetail-sidebar-card tdetail-status-card-wrap">
+          <div class="tdetail-sidebar-label"><i class="bi bi-info-circle"></i> Статус</div>
+          <div class="tdetail-status-big tdetail-status-{{ tour.status }}">
+            {% if tour.status == 'upcoming' %}
+              <i class="bi bi-clock-fill"></i> Скоро начнётся
+            {% elif tour.status == 'active' %}
+              <i class="bi bi-lightning-charge-fill"></i> Идёт сейчас
+            {% elif tour.status == 'finished' %}
+              <i class="bi bi-trophy-fill"></i> Завершён
+            {% else %}
+              <i class="bi bi-x-octagon-fill"></i> Отменён
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Назад -->
+        <a href="/tournaments" class="tdetail-back-btn">
+          <i class="bi bi-arrow-left"></i> Все турниры
+        </a>
+
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+function copyInvite() {
+  const inp = document.getElementById('inviteLink');
+  inp.select();
+  inp.setSelectionRange(0, 99999);
+  navigator.clipboard.writeText(inp.value).then(() => {
+    const btn = document.getElementById('copyBtn');
+    btn.innerHTML = '<i class="bi bi-clipboard-check"></i>';
+    btn.style.color = '#4ade80';
+    setTimeout(() => {
+      btn.innerHTML = '<i class="bi bi-clipboard"></i>';
+      btn.style.color = '';
+    }, 2000);
+  });
+}
+</script>
+{% endblock %}

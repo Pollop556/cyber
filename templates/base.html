@@ -1,0 +1,358 @@
+<!-- base.html -->
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CyberArena — Турниры по Dota 2 и CS2</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/static/css/style.css?v=2" />
+    <style>
+        /* ===== ТОСТЫ ===== */
+        .toast-container {
+            position: fixed;
+            top: 88px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 360px;
+            width: calc(100vw - 48px);
+        }
+
+        .toast-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            padding: 16px 18px;
+            border-radius: 16px;
+            background: #1a2030;
+            border: 1px solid rgba(255,255,255,0.07);
+            box-shadow: 0 12px 40px rgba(0,0,0,0.45);
+            backdrop-filter: blur(12px);
+            animation: toast-in 0.35s cubic-bezier(0.34,1.36,0.64,1) both;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .toast-item::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 2px;
+        }
+
+        .toast-item.toast-success::before { background: linear-gradient(90deg, #4ade80, #22c55e); }
+        .toast-item.toast-danger::before  { background: linear-gradient(90deg, #f87171, #ef4444); }
+        .toast-item.toast-warning::before { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+        .toast-item.toast-info::before    { background: linear-gradient(90deg, #60a5fa, #3b82f6); }
+
+        .toast-icon {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            flex-shrink: 0;
+        }
+
+        .toast-success .toast-icon { background: rgba(74,222,128,0.15); color: #4ade80; }
+        .toast-danger  .toast-icon { background: rgba(248,113,113,0.15); color: #f87171; }
+        .toast-warning .toast-icon { background: rgba(251,191,36,0.15);  color: #fbbf24; }
+        .toast-info    .toast-icon { background: rgba(96,165,250,0.15);  color: #60a5fa; }
+
+        .toast-body {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .toast-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            margin-bottom: 3px;
+        }
+
+        .toast-success .toast-title { color: #4ade80; }
+        .toast-danger  .toast-title { color: #f87171; }
+        .toast-warning .toast-title { color: #fbbf24; }
+        .toast-info    .toast-title { color: #60a5fa; }
+
+        .toast-message {
+            font-size: 0.92rem;
+            color: #e8edf5;
+            line-height: 1.5;
+        }
+
+        .toast-close {
+            background: none;
+            border: none;
+            color: #4a5368;
+            font-size: 1rem;
+            cursor: pointer;
+            padding: 0;
+            line-height: 1;
+            flex-shrink: 0;
+            transition: color 0.2s;
+            margin-top: 2px;
+        }
+
+        .toast-close:hover { color: #8b95a9; }
+
+        .toast-item.toast-hiding {
+            animation: toast-out 0.28s ease forwards;
+        }
+
+        @keyframes toast-in {
+            from { opacity: 0; transform: translateX(24px) scale(0.96); }
+            to   { opacity: 1; transform: translateX(0) scale(1); }
+        }
+        @keyframes toast-out {
+            from { opacity: 1; transform: translateX(0) scale(1); max-height: 120px; margin-bottom: 0; }
+            to   { opacity: 0; transform: translateX(24px) scale(0.95); max-height: 0; padding: 0; margin: 0; }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- ===== ХЕДЕР ===== -->
+    <nav class="navbar navbar-expand-lg fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="/">Cyber<span class="gradient-text">Arena</span></a>
+            <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.url.path == '/' %}active{% endif %}" href="/">Главная</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.url.path == '/tournaments' %}active{% endif %}" href="/tournaments">Турниры</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.url.path == '/leaders' %}active{% endif %}" href="/leaders">Лидеры</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.url.path == '/reviews' %}active{% endif %}" href="/reviews">Отзывы</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link {% if request.url.path == '/contact' %}active{% endif %}" href="/contact">Контакты</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        {% if user %}
+                            <a href="/profile" class="btn btn-primary-custom" style="padding:10px 32px; font-size:0.9rem;">
+                                <i class="bi bi-person-circle me-2"></i> {{ user.username }}
+                            </a>
+                        {% else %}
+                            <button type="button" class="btn btn-primary-custom" style="padding:10px 32px; font-size:0.9rem;" onclick="openAgreementModal()">
+                                <i class="bi bi-steam me-2"></i> Войти
+                            </button>
+                        {% endif %}
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ===== ТОСТ-УВЕДОМЛЕНИЯ ===== -->
+    {% if flashes %}
+    <div class="toast-container" id="toastContainer">
+        {% for flash in flashes %}
+        {% set cat = flash.category %}
+        <div class="toast-item toast-{{ cat }}" role="alert">
+            <div class="toast-icon">
+                {% if cat == 'success' %}<i class="bi bi-check-circle-fill"></i>
+                {% elif cat == 'danger' %}<i class="bi bi-exclamation-circle-fill"></i>
+                {% elif cat == 'warning' %}<i class="bi bi-exclamation-triangle-fill"></i>
+                {% else %}<i class="bi bi-info-circle-fill"></i>{% endif %}
+            </div>
+            <div class="toast-body">
+                <div class="toast-title">
+                    {% if cat == 'success' %}Успешно
+                    {% elif cat == 'danger' %}Ошибка
+                    {% elif cat == 'warning' %}Внимание
+                    {% else %}Информация{% endif %}
+                </div>
+                <div class="toast-message">{{ flash.message }}</div>
+            </div>
+            <button class="toast-close" onclick="dismissToast(this)" aria-label="Закрыть">
+                <i class="bi bi-x-lg"></i>
+            </button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ===== КОНТЕНТ ===== -->
+    {% block content %}{% endblock %}
+
+    <!-- ===== ФУТЕР ===== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-md-4 text-center text-md-start">
+                    <div class="brand">Cyber<span class="gradient-text">Arena</span></div>
+                    <div class="text-muted-custom mt-2">Турниры по Dota 2 и CS2</div>
+                </div>
+                <div class="col-md-4 text-center my-3 my-md-0">
+                    <div class="footer-links">
+                        <a href="/rules">Правила</a>
+                        <a href="/contact">Контакты</a>
+                        <a href="#">FAQ</a>
+                        <a href="#">Партнёрам</a>
+                    </div>
+                </div>
+                <div class="col-md-4 text-center text-md-end">
+                    <div class="social-links">
+                        <a href="#"><i class="bi bi-discord"></i></a>
+                        <a href="#"><i class="bi bi-telegram"></i></a>
+                        <a href="#"><i class="bi bi-youtube"></i></a>
+                        <a href="#"><i class="bi bi-vk"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-4">
+                <span class="text-muted-custom" style="font-size:0.8rem;">
+                    &copy; 2026 CyberArena. Все права защищены.
+                </span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ===== МОДАЛЬНОЕ ОКНО СОГЛАСИЯ ===== -->
+    <div id="agreementModal" class="agreement-modal-overlay" role="dialog" aria-modal="true" aria-labelledby="agreementModalTitle">
+        <div class="agreement-modal-box">
+            <div class="agreement-modal-topbar"></div>
+            <div class="agreement-modal-inner">
+                <div class="agreement-modal-icon">
+                    <i class="bi bi-shield-check"></i>
+                </div>
+                <h2 class="agreement-modal-title" id="agreementModalTitle">Перед входом</h2>
+                <p class="agreement-modal-subtitle">Пожалуйста, подтвердите следующее, чтобы продолжить</p>
+
+                <label class="agreement-checkbox-label" for="checkAge">
+                    <input type="checkbox" id="checkAge" class="agreement-checkbox-input" onchange="updateAgreementBtn()">
+                    <span class="agreement-checkbox-box"><i class="bi bi-check2"></i></span>
+                    <span class="agreement-checkbox-text">Мне <strong>18 лет или более</strong></span>
+                </label>
+
+                <label class="agreement-checkbox-label" for="checkRules">
+                    <input type="checkbox" id="checkRules" class="agreement-checkbox-input" onchange="updateAgreementBtn()">
+                    <span class="agreement-checkbox-box"><i class="bi bi-check2"></i></span>
+                    <span class="agreement-checkbox-text">
+                        Я прочитал(-а) и принимаю
+                        <a href="/rules" class="agreement-link" target="_blank">Правила платформы</a>
+                        и
+                        <a href="/privacy" class="agreement-link" target="_blank">Политику конфиденциальности</a>
+                    </span>
+                </label>
+
+                <div class="agreement-modal-actions">
+                    <button type="button" class="agreement-btn-cancel" onclick="closeAgreementModal()">Отмена</button>
+                    <a id="agreementConfirmBtn" href="/login" class="agreement-btn-confirm disabled">
+                        <i class="bi bi-steam me-2"></i> Войти через Steam
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0-alpha1/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- ===== ТОСТЫ: автозакрытие ===== -->
+    <script>
+        function dismissToast(btn) {
+            const toast = btn.closest('.toast-item');
+            if (!toast) return;
+            toast.classList.add('toast-hiding');
+            toast.addEventListener('animationend', () => toast.remove(), { once: true });
+        }
+
+        document.addEventListener('DOMContentLoaded', function () {
+            const toasts = document.querySelectorAll('.toast-item');
+            toasts.forEach(function (toast, i) {
+                setTimeout(function () {
+                    if (toast.isConnected) {
+                        toast.classList.add('toast-hiding');
+                        toast.addEventListener('animationend', () => toast.remove(), { once: true });
+                    }
+                }, 4000 + i * 400);
+            });
+        });
+    </script>
+
+    <!-- ===== СКРИПТ ВИДЕО-ФОНА ===== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const video  = document.getElementById('heroVideo');
+            const btnDota = document.getElementById('btnDota');
+            const btnCs   = document.getElementById('btnCs');
+
+            if (video && btnDota && btnCs) {
+                function setVideo(game) {
+                    const source = video.querySelector('source');
+                    if (game === 'dota') {
+                        source.src = '/static/DOTA2.mp4';
+                        btnDota.classList.add('active-dota');
+                        btnCs.classList.remove('active-cs');
+                    } else {
+                        source.src = '/static/CS2.mp4';
+                        btnCs.classList.add('active-cs');
+                        btnDota.classList.remove('active-dota');
+                    }
+                    video.style.opacity = '0.3';
+                    video.load();
+                    setTimeout(() => { video.style.opacity = '0.7'; }, 250);
+                    video.play().catch(function () {});
+                }
+
+                btnDota.addEventListener('click', () => setVideo('dota'));
+                btnCs.addEventListener('click',   () => setVideo('cs'));
+                setVideo('dota');
+            }
+        });
+    </script>
+
+    <!-- ===== СКРИПТ МОДАЛКИ ===== -->
+    <script>
+        function openAgreementModal() {
+            document.getElementById('checkAge').checked = false;
+            document.getElementById('checkRules').checked = false;
+            updateAgreementBtn();
+            document.getElementById('agreementModal').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAgreementModal() {
+            document.getElementById('agreementModal').classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function updateAgreementBtn() {
+            const age   = document.getElementById('checkAge').checked;
+            const rules = document.getElementById('checkRules').checked;
+            const btn   = document.getElementById('agreementConfirmBtn');
+            btn.classList.toggle('disabled', !(age && rules));
+        }
+
+        document.getElementById('agreementModal').addEventListener('click', function (e) {
+            if (e.target === this) closeAgreementModal();
+        });
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') closeAgreementModal();
+        });
+    </script>
+
+</body>
+</html>

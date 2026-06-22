@@ -1,0 +1,278 @@
+<!-- rules.html -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<section class="legal-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-9">
+
+                <!-- Шапка -->
+                <div class="legal-hero">
+                    <div class="legal-hero-icon"><i class="bi bi-file-text"></i></div>
+                    <h1 class="legal-hero-title">Правила платформы</h1>
+                    <p class="legal-hero-subtitle">Редакция от 01.01.2026 · Вступают в силу с момента публикации</p>
+                    <div class="legal-toc-links">
+                        <a href="{{ url_for('privacy') }}" class="legal-switch-link">
+                            <i class="bi bi-shield-lock me-2"></i>Политика конфиденциальности
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Контент -->
+                <div class="legal-body">
+
+                    <!-- Раздел 1 -->
+                    <div class="legal-section-block">
+                        <div class="legal-section-header">
+                            <span class="legal-section-num">1</span>
+                            <h2 class="legal-section-title">Общие положения</h2>
+                        </div>
+
+                        <div class="legal-item" id="r1-1">
+                            <span class="legal-item-num">1.1</span>
+                            <div class="legal-item-body">
+                                Настоящие Правила регулируют использование платформы CyberArena (далее — «Платформа») и распространяются на всех зарегистрированных пользователей.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r1-2">
+                            <span class="legal-item-num">1.2</span>
+                            <div class="legal-item-body">
+                                Регистрируясь на Платформе, пользователь полностью соглашается с настоящими Правилами и берёт на себя обязательство их соблюдать.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r1-3">
+                            <span class="legal-item-num">1.3</span>
+                            <div class="legal-item-body">
+                                CyberArena оставляет за собой право в одностороннем порядке изменять настоящие Правила. Актуальная редакция всегда доступна на данной странице. Продолжение использования Платформы после публикации изменений означает согласие с новой редакцией.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r1-4">
+                            <span class="legal-item-num">1.4</span>
+                            <div class="legal-item-body">
+                                Платформа предоставляет возможность участия в онлайн-турнирах по дисциплинам Dota 2 и CS2. Организацией соревновательной инфраструктуры занимается команда CyberArena.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 2 -->
+                    <div class="legal-section-block">
+                        <div class="legal-section-header">
+                            <span class="legal-section-num">2</span>
+                            <h2 class="legal-section-title">Требования к участникам</h2>
+                        </div>
+
+                        <div class="legal-item" id="r2-1">
+                            <span class="legal-item-num">2.1</span>
+                            <div class="legal-item-body">
+                                К участию в турнирах допускаются лица, достигшие <strong>18 лет</strong>. Возраст подтверждается при регистрации путём акцепта настоящих Правил.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r2-2">
+                            <span class="legal-item-num">2.2</span>
+                            <div class="legal-item-body">
+                                Для регистрации необходима действующая учётная запись Steam. Использование сторонних аккаунтов, а также аккаунтов, на которых наложены ограничения Steam, запрещено.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r2-3">
+                            <span class="legal-item-num">2.3</span>
+                            <div class="legal-item-body">
+                                Каждый пользователь может иметь только одну учётную запись на Платформе. Создание нескольких аккаунтов с целью обхода блокировок или получения незаслуженного преимущества является нарушением.
+                            </div>
+                        </div>
+
+                        <div class="legal-item legal-item-sub" id="r2-3-1">
+                            <span class="legal-item-num">2.3.1</span>
+                            <div class="legal-item-body">
+                                При обнаружении дублирующих учётных записей администрация вправе заблокировать все связанные аккаунты без предупреждения и выплаты компенсаций.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r2-4">
+                            <span class="legal-item-num">2.4</span>
+                            <div class="legal-item-body">
+                                Пользователь несёт ответственность за достоверность предоставленных данных и за сохранность доступа к своей учётной записи.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 3 -->
+                    <div class="legal-section-block">
+                        <div class="legal-section-header">
+                            <span class="legal-section-num">3</span>
+                            <h2 class="legal-section-title">Участие в турнирах</h2>
+                        </div>
+
+                        <div class="legal-item" id="r3-1">
+                            <span class="legal-item-num">3.1</span>
+                            <div class="legal-item-body">
+                                Запись на турнир осуществляется через личный кабинет. Регистрация считается завершённой после подтверждения системой и (при необходимости) оплаты вступительного взноса.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r3-2">
+                            <span class="legal-item-num">3.2</span>
+                            <div class="legal-item-body">
+                                Вступительный взнос возврату не подлежит, если иное прямо не указано в описании конкретного турнира.
+                            </div>
+                        </div>
+
+                        <div class="legal-item legal-item-sub" id="r3-2-1">
+                            <span class="legal-item-num">3.2.1</span>
+                            <div class="legal-item-body">
+                                Возврат взноса возможен, если отмена турнира произошла по инициативе организатора не менее чем за 24 часа до его начала.
+                            </div>
+                        </div>
+
+                        <div class="legal-item legal-item-sub" id="r3-2-2">
+                            <span class="legal-item-num">3.2.2</span>
+                            <div class="legal-item-body">
+                                В случае технических неполадок на стороне Платформы, повлёкших невозможность участия, возврат рассматривается индивидуально в течение 5 рабочих дней.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r3-3">
+                            <span class="legal-item-num">3.3</span>
+                            <div class="legal-item-body">
+                                Расписание матчей публикуется в личном кабинете не позднее чем за 1 час до начала турнира. Неявка участника в установленное время засчитывается как техническое поражение.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r3-4">
+                            <span class="legal-item-num">3.4</span>
+                            <div class="legal-item-body">
+                                Призовые средства зачисляются на баланс Платформы в течение 24 часов после официального завершения турнира и подтверждения результатов.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 4 -->
+                    <div class="legal-section-block">
+                        <div class="legal-section-header">
+                            <span class="legal-section-num">4</span>
+                            <h2 class="legal-section-title">Правила поведения</h2>
+                        </div>
+
+                        <div class="legal-item" id="r4-1">
+                            <span class="legal-item-num">4.1</span>
+                            <div class="legal-item-body">
+                                На Платформе запрещены: оскорбления, угрозы, разжигание ненависти по любому признаку, распространение спама, мошенничество и любые иные действия, нарушающие нормы морали и законодательство.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r4-2">
+                            <span class="legal-item-num">4.2</span>
+                            <div class="legal-item-body">
+                                Использование читов, эксплойтов, сторонних программ, дающих несправедливое игровое преимущество, влечёт немедленную дисквалификацию и постоянную блокировку аккаунта.
+                            </div>
+                        </div>
+
+                        <div class="legal-item legal-item-sub" id="r4-2-1">
+                            <span class="legal-item-num">4.2.1</span>
+                            <div class="legal-item-body">
+                                Факт нарушения устанавливается по итогам проверки администрации. Решение является окончательным.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r4-3">
+                            <span class="legal-item-num">4.3</span>
+                            <div class="legal-item-body">
+                                Match-fixing (намеренный слив матча) и любые другие формы договорных игр строго запрещены и преследуются вплоть до передачи данных в соответствующие органы.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r4-4">
+                            <span class="legal-item-num">4.4</span>
+                            <div class="legal-item-body">
+                                Обо всех случаях подозрительного поведения участники могут сообщить через форму обратной связи. Все обращения рассматриваются конфиденциально.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 5 -->
+                    <div class="legal-section-block">
+                        <div class="legal-section-header">
+                            <span class="legal-section-num">5</span>
+                            <h2 class="legal-section-title">Финансы и выводы</h2>
+                        </div>
+
+                        <div class="legal-item" id="r5-1">
+                            <span class="legal-item-num">5.1</span>
+                            <div class="legal-item-body">
+                                Баланс Платформы является внутренней учётной единицей и не является электронными деньгами в смысле действующего законодательства.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r5-2">
+                            <span class="legal-item-num">5.2</span>
+                            <div class="legal-item-body">
+                                Минимальная сумма вывода составляет 500 ₽. Вывод обрабатывается в течение 3 рабочих дней.
+                            </div>
+                        </div>
+
+                        <div class="legal-item legal-item-sub" id="r5-2-1">
+                            <span class="legal-item-num">5.2.1</span>
+                            <div class="legal-item-body">
+                                Платформа оставляет за собой право запросить дополнительную верификацию личности при выводе сумм свыше 10 000 ₽.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r5-3">
+                            <span class="legal-item-num">5.3</span>
+                            <div class="legal-item-body">
+                                Средства, начисленные в результате нарушения настоящих Правил, аннулируются без компенсации.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Раздел 6 -->
+                    <div class="legal-section-block">
+                        <div class="legal-section-header">
+                            <span class="legal-section-num">6</span>
+                            <h2 class="legal-section-title">Ответственность и ограничения</h2>
+                        </div>
+
+                        <div class="legal-item" id="r6-1">
+                            <span class="legal-item-num">6.1</span>
+                            <div class="legal-item-body">
+                                Платформа не несёт ответственности за технические сбои на стороне Valve, Steam или интернет-провайдеров пользователя.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r6-2">
+                            <span class="legal-item-num">6.2</span>
+                            <div class="legal-item-body">
+                                Совокупная ответственность CyberArena перед пользователем ограничена суммой средств, размещённых на балансе его аккаунта на момент возникновения претензии.
+                            </div>
+                        </div>
+
+                        <div class="legal-item" id="r6-3">
+                            <span class="legal-item-num">6.3</span>
+                            <div class="legal-item-body">
+                                Все споры решаются путём переговоров. При недостижении соглашения — в соответствии с законодательством Российской Федерации.
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Контакты -->
+                    <div class="legal-contact-block">
+                        <i class="bi bi-envelope-at legal-contact-icon"></i>
+                        <div>
+                            <div class="legal-contact-title">Вопросы по правилам?</div>
+                            <div class="legal-contact-text">Напишите нам через <a href="{{ url_for('contact') }}" class="agreement-link">форму обратной связи</a> — мы ответим в течение 24 часов.</div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

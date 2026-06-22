@@ -1,0 +1,266 @@
+<!-- tournaments.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<section class="section-padding" style="padding-top: 130px;">
+  <div class="container">
+
+    <!-- Заголовок -->
+    <div class="text-center mb-5">
+      <h1 class="section-title">Турниры <span class="gradient-text">CyberArena</span></h1>
+      <p class="section-subtitle">
+        Все актуальные турниры по Dota 2 и CS2. Выбери игру и присоединяйся!
+      </p>
+    </div>
+
+    <!-- Панель фильтров -->
+    <form method="get" action="/tournaments" id="filterForm" class="tfilter-panel">
+
+      <!-- Строка 1: поиск -->
+      <div class="tfilter-search-row">
+        <div class="tfilter-search-wrap">
+          <i class="bi bi-search tfilter-search-icon"></i>
+          <input
+            type="text"
+            name="search"
+            class="tfilter-search-input"
+            placeholder="Поиск по названию турнира..."
+            value="{{ filter_search }}"
+            autocomplete="off"
+          >
+          {% if filter_search %}
+          <button type="button" class="tfilter-search-clear" onclick="clearSearch()">
+            <i class="bi bi-x-lg"></i>
+          </button>
+          {% endif %}
+        </div>
+        <button type="submit" class="tfilter-search-btn">
+          <i class="bi bi-search"></i> Найти
+        </button>
+      </div>
+
+      <!-- Строка 2: выпадающие списки -->
+      <div class="tfilter-selects-row">
+
+        <!-- Игра -->
+        <div class="tfilter-select-group">
+          <label class="tfilter-select-label" for="gameSelect">
+            <i class="bi bi-controller"></i> Игра
+          </label>
+          <div class="tfilter-select-wrap">
+            <select name="game" id="gameSelect" class="tfilter-select" onchange="this.form.submit()">
+              <option value="" {% if not filter_game %}selected{% endif %}>Все игры</option>
+              <option value="Dota 2" {% if filter_game == 'Dota 2' %}selected{% endif %}>🎮 Dota 2</option>
+              <option value="CS2"    {% if filter_game == 'CS2' %}selected{% endif %}>🔫 CS2</option>
+            </select>
+            <i class="bi bi-chevron-down tfilter-select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Режим -->
+        <div class="tfilter-select-group">
+          <label class="tfilter-select-label" for="modeSelect">
+            <i class="bi bi-people-fill"></i> Режим
+          </label>
+          <div class="tfilter-select-wrap">
+            <select name="mode" id="modeSelect" class="tfilter-select" onchange="this.form.submit()">
+              <option value="" {% if not filter_mode %}selected{% endif %}>Все режимы</option>
+              <option value="5vs5"        {% if filter_mode == '5vs5' %}selected{% endif %}>5vs5</option>
+              <option value="3vs3"        {% if filter_mode == '3vs3' %}selected{% endif %}>3vs3</option>
+              <option value="1vs1 Solo Mid" {% if filter_mode == '1vs1 Solo Mid' %}selected{% endif %}>1vs1 Solo Mid</option>
+              <option value="Mini-Game"   {% if filter_mode == 'Mini-Game' %}selected{% endif %}>Mini-Game</option>
+            </select>
+            <i class="bi bi-chevron-down tfilter-select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Статус -->
+        <div class="tfilter-select-group">
+          <label class="tfilter-select-label" for="statusSelect">
+            <i class="bi bi-circle-fill" style="font-size:0.6rem; vertical-align:middle;"></i> Статус
+          </label>
+          <div class="tfilter-select-wrap">
+            <select name="status" id="statusSelect" class="tfilter-select" onchange="this.form.submit()">
+              <option value=""         {% if not filter_status %}selected{% endif %}>Все статусы</option>
+              <option value="upcoming" {% if filter_status == 'upcoming' %}selected{% endif %}>⏰ Скоро</option>
+              <option value="active"   {% if filter_status == 'active' %}selected{% endif %}>⚡ Активный</option>
+              <option value="finished" {% if filter_status == 'finished' %}selected{% endif %}>✅ Завершён</option>
+            </select>
+            <i class="bi bi-chevron-down tfilter-select-arrow"></i>
+          </div>
+        </div>
+
+        <!-- Сброс -->
+        {% if filter_game or filter_mode or filter_status or filter_search %}
+        <a href="/tournaments" class="tfilter-reset-btn">
+          <i class="bi bi-x-circle"></i> Сбросить
+        </a>
+        {% endif %}
+
+      </div>
+
+      <!-- Скрытое поле страницы -->
+      <input type="hidden" name="page" value="1">
+    </form>
+
+    <!-- Активные фильтры (теги) -->
+    {% if filter_game or filter_mode or filter_status or filter_search %}
+    <div class="tfilter-tags">
+      <span class="tfilter-tags-label">Фильтры:</span>
+      {% if filter_search %}
+        <span class="tfilter-tag">
+          <i class="bi bi-search"></i> «{{ filter_search }}»
+          <a href="/tournaments?game={{ filter_game }}&mode={{ filter_mode }}&status={{ filter_status }}" class="tfilter-tag-remove"><i class="bi bi-x"></i></a>
+        </span>
+      {% endif %}
+      {% if filter_game %}
+        <span class="tfilter-tag">
+          {{ filter_game }}
+          <a href="/tournaments?mode={{ filter_mode }}&status={{ filter_status }}&search={{ filter_search }}" class="tfilter-tag-remove"><i class="bi bi-x"></i></a>
+        </span>
+      {% endif %}
+      {% if filter_mode %}
+        <span class="tfilter-tag">
+          {{ filter_mode }}
+          <a href="/tournaments?game={{ filter_game }}&status={{ filter_status }}&search={{ filter_search }}" class="tfilter-tag-remove"><i class="bi bi-x"></i></a>
+        </span>
+      {% endif %}
+      {% if filter_status %}
+        <span class="tfilter-tag">
+          {% if filter_status == 'upcoming' %}Скоро
+          {% elif filter_status == 'active' %}Активный
+          {% elif filter_status == 'finished' %}Завершён{% endif %}
+          <a href="/tournaments?game={{ filter_game }}&mode={{ filter_mode }}&search={{ filter_search }}" class="tfilter-tag-remove"><i class="bi bi-x"></i></a>
+        </span>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <!-- Счётчик -->
+    <div class="tfilter-count-row">
+      <span class="tfilter-count-text">
+        {% if total == 0 %}Турниров не найдено
+        {% elif total == 1 %}1 турнир
+        {% elif total < 5 %}{{ total }} турнира
+        {% else %}{{ total }} турниров{% endif %}
+      </span>
+    </div>
+
+    <!-- Сетка карточек -->
+    {% if tour_list %}
+    <div class="row g-4">
+      {% for t in tour_list %}
+      <div class="col-md-6 col-xl-4">
+        <div class="tours-card">
+          <!-- Обложка -->
+          <div class="tours-card-cover">
+            {% if t.image %}
+              <img src="{{ t.image }}" alt="{{ t.title }}" class="tours-card-img">
+            {% else %}
+              <div class="tours-card-no-img">
+                {% if t.game == 'Dota 2' %}🎮{% else %}🔫{% endif %}
+              </div>
+            {% endif %}
+            <div class="tours-card-badges">
+              <span class="tours-badge-game">{{ t.game }}</span>
+              <span class="tours-badge-status tours-badge-{{ t.status }}">
+                {% if t.status == 'upcoming' %}Скоро
+                {% elif t.status == 'active' %}Активный
+                {% elif t.status == 'finished' %}Завершён
+                {% else %}Отменён{% endif %}
+              </span>
+            </div>
+          </div>
+
+          <!-- Тело -->
+          <div class="tours-card-body">
+            <div class="tours-card-mode">{{ t.mode }}</div>
+            <h3 class="tours-card-title">{{ t.title }}</h3>
+
+            {% if t.description %}
+            <p class="tours-card-desc">{{ t.description[:120] }}{% if t.description|length > 120 %}…{% endif %}</p>
+            {% endif %}
+
+            <div class="tours-card-meta">
+              {% if t.start_date %}
+              <span class="tours-meta-item">
+                <i class="bi bi-calendar3"></i>
+                {{ t.start_date.strftime('%d.%m.%Y %H:%M') }}
+              </span>
+              {% endif %}
+              {% if t.host %}
+              <span class="tours-meta-item">
+                <i class="bi bi-person-fill"></i>
+                {{ t.host }}
+              </span>
+              {% endif %}
+            </div>
+
+            <a href="/tournaments/{{ t.id }}" class="tours-card-btn">
+              Подробнее <i class="bi bi-arrow-right-short"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    <!-- Пагинация -->
+    {% if total_pages > 1 %}
+    <div class="tours-pagination">
+      {% if page > 1 %}
+      <a href="/tournaments?page={{ page-1 }}&game={{ filter_game }}&mode={{ filter_mode }}&status={{ filter_status }}&search={{ filter_search }}"
+         class="tours-page-btn"><i class="bi bi-chevron-left"></i></a>
+      {% endif %}
+
+      {% for p in range(1, total_pages + 1) %}
+        {% if p == page %}
+          <span class="tours-page-btn active">{{ p }}</span>
+        {% elif p == 1 or p == total_pages or (p >= page - 2 and p <= page + 2) %}
+          <a href="/tournaments?page={{ p }}&game={{ filter_game }}&mode={{ filter_mode }}&status={{ filter_status }}&search={{ filter_search }}"
+             class="tours-page-btn">{{ p }}</a>
+        {% elif p == page - 3 or p == page + 3 %}
+          <span class="tours-page-dots">…</span>
+        {% endif %}
+      {% endfor %}
+
+      {% if page < total_pages %}
+      <a href="/tournaments?page={{ page+1 }}&game={{ filter_game }}&mode={{ filter_mode }}&status={{ filter_status }}&search={{ filter_search }}"
+         class="tours-page-btn"><i class="bi bi-chevron-right"></i></a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    {% else %}
+    <!-- Пустое состояние -->
+    <div class="tours-empty">
+      <div class="tours-empty-icon">🔍</div>
+      <div class="tours-empty-title">
+        {% if filter_search %}Ничего не найдено по «{{ filter_search }}»
+        {% else %}Турниров не найдено{% endif %}
+      </div>
+      <div class="tours-empty-text">
+        {% if filter_search or filter_game or filter_mode or filter_status %}
+          По выбранным фильтрам ничего нет. Попробуйте изменить параметры поиска.
+        {% else %}
+          Турниров пока нет. Скоро здесь появятся новые соревнования!
+        {% endif %}
+      </div>
+      {% if filter_game or filter_mode or filter_status or filter_search %}
+      <a href="/tournaments" class="btn btn-primary-custom" style="padding:11px 32px; font-size:0.9rem;">
+        Сбросить фильтры
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+
+<script>
+function clearSearch() {
+  document.querySelector('input[name="search"]').value = '';
+  document.getElementById('filterForm').submit();
+}
+</script>
+{% endblock %}

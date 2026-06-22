@@ -1,0 +1,279 @@
+<!-- contact.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<section class="legal-section">
+    <div class="container">
+
+        <div class="legal-hero mb-5">
+            <div class="legal-hero-icon"><i class="bi bi-envelope-paper"></i></div>
+            <h1 class="legal-hero-title">Связаться с <span class="gradient-text">нами</span></h1>
+            <p class="legal-hero-subtitle">Ответим в течение 2 часов. Поможем с любыми вопросами.</p>
+        </div>
+
+        <div class="row g-4 justify-content-center">
+
+            <!-- Карточки контактов -->
+            <div class="col-lg-4">
+                <div class="contact-info-block">
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" style="background:rgba(96,165,250,0.12); color:#60a5fa;">
+                            <i class="bi bi-telegram"></i>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Telegram</div>
+                            <div class="contact-info-val">@cyberarena_support</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" style="background:rgba(240,179,28,0.12); color:#f0b31c;">
+                            <i class="bi bi-envelope-fill"></i>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Email</div>
+                            <div class="contact-info-val">support@cyberarena.gg</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item">
+                        <div class="contact-info-icon" style="background:rgba(74,222,128,0.12); color:#4ade80;">
+                            <i class="bi bi-discord"></i>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Discord</div>
+                            <div class="contact-info-val">discord.gg/cyberarena</div>
+                        </div>
+                    </div>
+                    <div class="contact-info-item" style="border:none;">
+                        <div class="contact-info-icon" style="background:rgba(96,165,250,0.1); color:#6fa5f5;">
+                            <i class="bi bi-clock"></i>
+                        </div>
+                        <div>
+                            <div class="contact-info-label">Время ответа</div>
+                            <div class="contact-info-val">Пн–Вс, 10:00–22:00</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Форма -->
+            <div class="col-lg-7">
+                <div class="contact-form-card">
+                    <form method="post" action="/contact" id="contactForm" novalidate>
+
+                        <!-- Имя -->
+                        <div class="contact-field-group">
+                            <label class="contact-field-label" for="nameInput">
+                                <i class="bi bi-person me-2"></i>Ваше имя
+                            </label>
+                            <input type="text" id="nameInput" name="name" class="contact-input"
+                                placeholder="Как к вам обращаться?" maxlength="128" required>
+                        </div>
+
+                        <!-- Способ связи -->
+                        <div class="contact-field-group">
+                            <label class="contact-field-label">
+                                <i class="bi bi-chat-dots me-2"></i>Способ связи
+                            </label>
+                            <div class="contact-method-grid" id="methodGrid">
+                                <button type="button" class="method-btn" data-method="email">
+                                    <i class="bi bi-envelope-fill"></i>
+                                    <span>Email</span>
+                                </button>
+                                <button type="button" class="method-btn" data-method="telegram">
+                                    <i class="bi bi-telegram"></i>
+                                    <span>Telegram</span>
+                                </button>
+                                <button type="button" class="method-btn" data-method="vk">
+                                    <i class="bi bi-vk"></i>
+                                    <span>VK</span>
+                                </button>
+                                <button type="button" class="method-btn" data-method="discord">
+                                    <i class="bi bi-discord"></i>
+                                    <span>Discord</span>
+                                </button>
+                                <button type="button" class="method-btn" data-method="phone">
+                                    <i class="bi bi-telephone-fill"></i>
+                                    <span>Телефон</span>
+                                </button>
+                            </div>
+                            <input type="hidden" name="contact_type" id="contactType" value="" required>
+                        </div>
+
+                        <!-- Значение контакта (динамическое) -->
+                        <div class="contact-field-group" id="contactValGroup" style="display:none;">
+                            <label class="contact-field-label" id="contactValLabel" for="contactValInput">
+                                <i class="bi bi-at me-2" id="contactValIcon"></i><span id="contactValLabelText">Укажите контакт</span>
+                            </label>
+                            <input type="text" id="contactValInput" name="contact_val" class="contact-input"
+                                placeholder="" maxlength="256" required>
+                        </div>
+
+                        <!-- Сообщение -->
+                        <div class="contact-field-group">
+                            <label class="contact-field-label" for="messageInput">
+                                <i class="bi bi-chat-text me-2"></i>Сообщение
+                            </label>
+                            <textarea id="messageInput" name="message" class="contact-textarea" rows="5"
+                                placeholder="Опишите ваш вопрос подробнее..." maxlength="2000" required></textarea>
+                            <div class="text-end mt-1" style="font-size:0.78rem; color:#4a5368;" id="msgCount">0 / 2000</div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary-custom w-100" style="padding:14px; font-size:1rem;" id="submitBtn" disabled>
+                            <i class="bi bi-send me-2"></i> Отправить сообщение
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+/* Инфо-блок */
+.contact-info-block {
+    background: #141a24;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px; overflow: hidden;
+}
+.contact-info-item {
+    display: flex; align-items: center; gap: 16px;
+    padding: 20px 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+.contact-info-icon {
+    width: 44px; height: 44px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.15rem; flex-shrink: 0;
+}
+.contact-info-label { font-size: 0.78rem; color: #4a5368; margin-bottom: 2px; text-transform: uppercase; letter-spacing: 0.05em; }
+.contact-info-val   { font-size: 0.92rem; color: #e8edf5; font-weight: 600; }
+
+/* Форма */
+.contact-form-card {
+    background: #141a24;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px; padding: 32px;
+}
+.contact-field-group { margin-bottom: 24px; }
+.contact-field-label {
+    display: block; font-size: 0.83rem; font-weight: 600;
+    color: #8b95a9; text-transform: uppercase;
+    letter-spacing: 0.06em; margin-bottom: 10px;
+}
+.contact-input {
+    width: 100%; background: #0f141e;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; color: #e8edf5;
+    padding: 13px 16px; font-size: 0.93rem;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contact-input:focus {
+    outline: none;
+    border-color: rgba(240,179,28,0.3);
+    box-shadow: 0 0 0 3px rgba(240,179,28,0.06);
+}
+.contact-input::placeholder { color: #3a4255; }
+
+.contact-textarea {
+    width: 100%; background: #0f141e;
+    border: 1px solid rgba(255,255,255,0.06);
+    border-radius: 12px; color: #e8edf5;
+    padding: 13px 16px; font-size: 0.93rem;
+    font-family: 'Inter', sans-serif; resize: vertical;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+.contact-textarea:focus {
+    outline: none;
+    border-color: rgba(240,179,28,0.3);
+    box-shadow: 0 0 0 3px rgba(240,179,28,0.06);
+}
+.contact-textarea::placeholder { color: #3a4255; }
+
+/* Кнопки выбора метода */
+.contact-method-grid {
+    display: flex; flex-wrap: wrap; gap: 10px;
+}
+.method-btn {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 18px; border-radius: 12px;
+    background: #0f141e;
+    border: 1px solid rgba(255,255,255,0.06);
+    color: #6a758b; font-size: 0.88rem; font-weight: 600;
+    cursor: pointer; transition: all 0.2s;
+    font-family: 'Inter', sans-serif;
+}
+.method-btn i { font-size: 1rem; }
+.method-btn:hover {
+    border-color: rgba(240,179,28,0.25);
+    color: #f0b31c; background: rgba(240,179,28,0.06);
+}
+.method-btn.selected {
+    border-color: #f0b31c;
+    background: rgba(240,179,28,0.1);
+    color: #f0b31c;
+    box-shadow: 0 0 0 3px rgba(240,179,28,0.08);
+}
+
+/* Анимация появления поля контакта */
+#contactValGroup { animation: fadeSlideIn 0.25s ease; }
+@keyframes fadeSlideIn {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const methodBtns   = document.querySelectorAll('.method-btn');
+    const contactType  = document.getElementById('contactType');
+    const valGroup     = document.getElementById('contactValGroup');
+    const valInput     = document.getElementById('contactValInput');
+    const valLabelText = document.getElementById('contactValLabelText');
+    const valIcon      = document.getElementById('contactValIcon');
+    const nameInput    = document.getElementById('nameInput');
+    const msgInput     = document.getElementById('messageInput');
+    const msgCount     = document.getElementById('msgCount');
+    const submitBtn    = document.getElementById('submitBtn');
+
+    const methodMeta = {
+        email:    { label: 'Ваш Email',          placeholder: 'example@mail.com',  icon: 'bi-envelope',       type: 'email' },
+        telegram: { label: 'Ваш Telegram',        placeholder: '@username',          icon: 'bi-telegram',       type: 'text'  },
+        vk:       { label: 'Ссылка VK или ID',    placeholder: 'vk.com/id...',       icon: 'bi-vk',             type: 'text'  },
+        discord:  { label: 'Ваш Discord',         placeholder: 'username#1234',      icon: 'bi-discord',        type: 'text'  },
+        phone:    { label: 'Номер телефона',       placeholder: '+7 (___) ___-__-__', icon: 'bi-telephone-fill', type: 'tel'   },
+    };
+
+    function checkReady() {
+        const ok = nameInput.value.trim().length > 0
+            && contactType.value !== ''
+            && valInput.value.trim().length > 0
+            && msgInput.value.trim().length > 0;
+        submitBtn.disabled = !ok;
+    }
+
+    methodBtns.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+            methodBtns.forEach(b => b.classList.remove('selected'));
+            btn.classList.add('selected');
+            const m = btn.dataset.method;
+            contactType.value = m;
+            const meta = methodMeta[m];
+            valLabelText.textContent = meta.label;
+            valInput.placeholder = meta.placeholder;
+            valInput.type = meta.type;
+            valIcon.className = 'bi ' + meta.icon + ' me-2';
+            valGroup.style.display = 'block';
+            valInput.focus();
+            checkReady();
+        });
+    });
+
+    [nameInput, valInput, msgInput].forEach(el => el.addEventListener('input', checkReady));
+    msgInput.addEventListener('input', function () {
+        msgCount.textContent = this.value.length + ' / 2000';
+    });
+});
+</script>
+
+{% endblock %}

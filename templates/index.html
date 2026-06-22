@@ -1,0 +1,202 @@
+<!-- index.html -->
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- ===== ГЕРО С ВИДЕО-ФОНОМ ===== -->
+<section class="hero" id="home">
+    <!-- ВИДЕО-ФОН -->
+    <video class="hero-video-bg" id="heroVideo" muted loop playsinline autoplay>
+        <source src="/static/video/DOTA2.mp4" type="video/mp4" />
+    </video>
+
+    <!-- ГРАДИЕНТНОЕ ЗАТЕМНЕНИЕ СЛЕВА -->
+    <div class="hero-gradient-overlay"></div>
+
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-lg-7">
+                <div class="hero-badge">
+                    <i class="bi bi-trophy me-2"></i> Турниры с призовым фондом
+                </div>
+                <h1>
+                    Соревнуйся в <br />
+                    <span class="gradient-text">Dota 2</span> и <span class="gradient-text">CS2</span>
+                </h1>
+                <p class="mt-3">
+                    Присоединяйся к сообществу киберспортсменов. Покупай билеты, побеждай и зарабатывай
+                    реальные деньги. Турниры каждую неделю.
+                </p>
+                <div class="d-flex flex-wrap gap-3 mt-4">
+                    {% if user %}
+                        <a href="/profile" class="btn btn-primary-custom">
+                            <i class="bi bi-person-circle me-2"></i> Мой профиль
+                        </a>
+                    {% else %}
+                        <button type="button" class="btn btn-primary-custom" onclick="openAgreementModal()">
+                            <i class="bi bi-steam me-2"></i> Войти через Steam
+                        </button>
+                    {% endif %}
+                    <a href="/tournaments" class="btn btn-outline-light-custom">
+                        Узнать больше
+                    </a>
+                </div>
+
+                <!-- Выбор игры для видео-фона -->
+                <div class="game-selector">
+                    <button class="game-btn active-dota" data-game="dota" id="btnDota">
+                        <span class="game-icon"><i class="bi bi-sword"></i></span>
+                        <span class="game-label">Dota 2</span>
+                    </button>
+                    <button class="game-btn" data-game="cs" id="btnCs">
+                        <span class="game-icon"><i class="bi bi-crosshair"></i></span>
+                        <span class="game-label">CS2</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<!-- ===== КАК ЭТО РАБОТАЕТ ===== -->
+<section class="section-padding" id="how-it-works">
+    <div class="container">
+        <div class="text-center">
+            <span class="hero-badge" style="background: rgba(255,255,255,0.04); color:#8b95a9; border-color:rgba(255,255,255,0.06);">
+                <i class="bi bi-info-circle me-2"></i> Всего 3 шага
+            </span>
+            <h2 class="section-title">Как всё <span class="gradient-text">происходит</span></h2>
+            <p class="section-subtitle">
+                Простая система, которая понятна каждому. Регистрируйся, участвуй и выигрывай.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">01</div>
+                    <h5>Авторизация через Steam</h5>
+                    <p>Войди в свой аккаунт Steam одним кликом. Никаких паролей и сложных регистраций.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">02</div>
+                    <h5>Покупка билета</h5>
+                    <p>Выбери турнир, оплати билет через безопасную платежную систему и займи место в сетке.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="step-card">
+                    <div class="step-number">03</div>
+                    <h5>Победа и выплата</h5>
+                    <p>Покажи свой скилл, займи призовое место и получи деньги на свой счёт в течение 24 часов.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ОТЗЫВЫ ===== -->
+<section class="section-padding" id="reviews" style="background: #0f141e;">
+    <div class="container">
+        <div class="text-center">
+            <span class="hero-badge" style="background: rgba(255,255,255,0.04); color:#8b95a9; border-color:rgba(255,255,255,0.06);">
+                <i class="bi bi-chat-dots me-2"></i> Что говорят игроки
+            </span>
+            <h2 class="section-title">Отзывы <span class="gradient-text">наших участников</span></h2>
+            <p class="section-subtitle">
+                Более 500 игроков уже попробовали свои силы на CyberArena.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="mt-3">"Лучшая платформа для любительских турниров. Всё честно, выплаты приходят быстро. Очень доволен!"</p>
+                    <div class="reviewer">
+                        <div class="avatar">AM</div>
+                        <div>
+                            <div class="name">Arthas M.</div>
+                            <div class="handle">@arthas_pro</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                    <p class="mt-3">"Организация на высшем уровне. Понятный интерфейс, быстрая авторизация. Уже два турнира выиграл!"</p>
+                    <div class="reviewer">
+                        <div class="avatar">DK</div>
+                        <div>
+                            <div class="name">Dmitry K.</div>
+                            <div class="handle">@dragon_knight</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="review-card">
+                    <div class="stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-half"></i></div>
+                    <p class="mt-3">"Отличная возможность попрактиковаться и заработать. Единственное — хотелось бы больше турниров по CS2."</p>
+                    <div class="reviewer">
+                        <div class="avatar">SS</div>
+                        <div>
+                            <div class="name">Sergey S.</div>
+                            <div class="handle">@s1mple_fan</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- ===== ФОРМА ===== -->
+<section class="section-padding" id="contact">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="text-center">
+                    <span class="hero-badge" style="background: rgba(255,255,255,0.04); color:#8b95a9; border-color:rgba(255,255,255,0.06);">
+                        <i class="bi bi-envelope me-2"></i> Свяжитесь с нами
+                    </span>
+                    <h2 class="section-title">Остались <span class="gradient-text">вопросы?</span></h2>
+                    <p class="section-subtitle">
+                        Заполни форму, и мы ответим в течение 2 часов. Поможем с любыми вопросами о турнирах и выплатах.
+                    </p>
+                </div>
+
+                <div class="contact-form">
+                    <form>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="text" class="form-control" placeholder="Ваше имя" />
+                            </div>
+                            <div class="col-md-6">
+                                <input type="email" class="form-control" placeholder="Email для связи" />
+                            </div>
+                            <div class="col-12">
+                                <input type="text" class="form-control" placeholder="Тема сообщения" />
+                            </div>
+                            <div class="col-12">
+                                <textarea class="form-control" rows="5" placeholder="Опишите ваш вопрос..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn btn-primary-custom">
+                                    <i class="bi bi-send me-2"></i> Отправить сообщение
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+{% endblock %}

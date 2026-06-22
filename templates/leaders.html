@@ -1,0 +1,338 @@
+<!-- leaders.html -->
+{% extends "base.html" %}
+
+{% block content %}
+<section class="legal-section">
+    <div class="container">
+
+        <!-- Шапка -->
+        <div class="legal-hero mb-5">
+            <div class="legal-hero-icon" style="background:rgba(240,179,28,0.12); color:#f0b31c;">
+                <i class="bi bi-trophy-fill"></i>
+            </div>
+            <h1 class="legal-hero-title">Зал <span class="gradient-text">Славы</span></h1>
+            <p class="legal-hero-subtitle">Лучшие игроки CyberArena по количеству побед</p>
+        </div>
+
+        {% if leaderboard %}
+
+        <!-- ТОП-3: подиум -->
+        <div class="podium-row mb-5">
+            {% set top3 = leaderboard[:3] %}
+
+            <!-- 2-е место (слева) -->
+            {% if top3|length >= 2 %}
+            {% set p = top3[1] %}
+            <div class="podium-card podium-silver">
+                <div class="podium-rank-badge silver-badge">2</div>
+                <div class="podium-avatar-wrap silver-ring">
+                    {% if p.avatar %}
+                        <img src="{{ p.avatar }}" alt="{{ p.username }}" class="podium-avatar">
+                    {% else %}
+                        <div class="podium-avatar-fallback">{{ p.username[0]|upper }}</div>
+                    {% endif %}
+                </div>
+                <div class="podium-crown silver-crown"><i class="bi bi-patch-check-fill"></i></div>
+                <div class="podium-name">{{ p.username }}</div>
+                <div class="podium-wins"><i class="bi bi-sword me-1"></i>{{ p.wins }} побед</div>
+                {% if p.total_prize %}
+                <div class="podium-prize"><i class="bi bi-coin me-1"></i>{{ p.total_prize }} ₽</div>
+                {% endif %}
+                <div class="podium-stand silver-stand">2</div>
+            </div>
+            {% endif %}
+
+            <!-- 1-е место (по центру, выше) -->
+            {% set p = top3[0] %}
+            <div class="podium-card podium-gold podium-center">
+                <div class="podium-rank-badge gold-badge">1</div>
+                <div class="podium-avatar-wrap gold-ring">
+                    {% if p.avatar %}
+                        <img src="{{ p.avatar }}" alt="{{ p.username }}" class="podium-avatar podium-avatar-lg">
+                    {% else %}
+                        <div class="podium-avatar-fallback podium-avatar-fallback-lg">{{ p.username[0]|upper }}</div>
+                    {% endif %}
+                    <div class="gold-glow"></div>
+                </div>
+                <div class="podium-crown gold-crown"><i class="bi bi-trophy-fill"></i></div>
+                <div class="podium-name podium-name-gold">{{ p.username }}</div>
+                <div class="podium-wins podium-wins-gold"><i class="bi bi-sword me-1"></i>{{ p.wins }} побед</div>
+                {% if p.total_prize %}
+                <div class="podium-prize"><i class="bi bi-coin me-1"></i>{{ p.total_prize }} ₽</div>
+                {% endif %}
+                <div class="podium-stand gold-stand">1</div>
+            </div>
+
+            <!-- 3-е место (справа) -->
+            {% if top3|length >= 3 %}
+            {% set p = top3[2] %}
+            <div class="podium-card podium-bronze">
+                <div class="podium-rank-badge bronze-badge">3</div>
+                <div class="podium-avatar-wrap bronze-ring">
+                    {% if p.avatar %}
+                        <img src="{{ p.avatar }}" alt="{{ p.username }}" class="podium-avatar">
+                    {% else %}
+                        <div class="podium-avatar-fallback">{{ p.username[0]|upper }}</div>
+                    {% endif %}
+                </div>
+                <div class="podium-crown bronze-crown"><i class="bi bi-award-fill"></i></div>
+                <div class="podium-name">{{ p.username }}</div>
+                <div class="podium-wins"><i class="bi bi-sword me-1"></i>{{ p.wins }} побед</div>
+                {% if p.total_prize %}
+                <div class="podium-prize"><i class="bi bi-coin me-1"></i>{{ p.total_prize }} ₽</div>
+                {% endif %}
+                <div class="podium-stand bronze-stand">3</div>
+            </div>
+            {% endif %}
+        </div>
+
+        <!-- Места 4–10: таблица -->
+        {% if leaderboard|length > 3 %}
+        <div class="leaders-table-wrap mb-5">
+            <table class="leaders-table">
+                <thead>
+                    <tr>
+                        <th style="width:60px;">Место</th>
+                        <th>Игрок</th>
+                        <th style="width:120px; text-align:center;">Победы</th>
+                        <th style="width:140px; text-align:right;">Призовые</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for p in leaderboard[3:] %}
+                    <tr class="leaders-row">
+                        <td><span class="leaders-rank-num">#{{ p.rank }}</span></td>
+                        <td>
+                            <div class="leaders-player">
+                                {% if p.avatar %}
+                                    <img src="{{ p.avatar }}" alt="{{ p.username }}" class="leaders-avatar">
+                                {% else %}
+                                    <div class="leaders-avatar-fallback">{{ p.username[0]|upper }}</div>
+                                {% endif %}
+                                <span class="leaders-username">{{ p.username }}</span>
+                                {% if p.country %}
+                                    <span class="leaders-country">{{ p.country }}</span>
+                                {% endif %}
+                            </div>
+                        </td>
+                        <td style="text-align:center;">
+                            <span class="leaders-wins-badge">
+                                <i class="bi bi-sword me-1"></i>{{ p.wins }}
+                            </span>
+                        </td>
+                        <td style="text-align:right;">
+                            {% if p.total_prize %}
+                                <span class="leaders-prize">{{ p.total_prize }} ₽</span>
+                            {% else %}
+                                <span style="color:#3a4255;">—</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% endif %}
+
+        {% else %}
+        <!-- Пустой лидерборд -->
+        <div class="profile-empty-state mb-5">
+            <div class="profile-empty-icon"><i class="bi bi-trophy"></i></div>
+            <div class="profile-empty-title">Рейтинг пока пуст</div>
+            <div class="profile-empty-text">Сыграйте в турнирах и станьте первым в зале славы!</div>
+        </div>
+        {% endif %}
+
+        <!-- Мотивационный блок -->
+        <div class="leaders-cta">
+            <div class="leaders-cta-inner">
+                <div class="leaders-cta-icon"><i class="bi bi-rocket-takeoff-fill"></i></div>
+                <div class="leaders-cta-content">
+                    <div class="leaders-cta-title">Здесь могли быть вы</div>
+                    <div class="leaders-cta-text">
+                        Каждый чемпион начинал с первой победы. Участвуйте в турнирах, 
+                        оттачивайте навыки и поднимайтесь в рейтинге — ваше место в зале 
+                        славы уже ждёт вас.
+                    </div>
+                </div>
+                <a href="/tournaments" class="btn btn-primary-custom" style="padding:13px 32px; flex-shrink:0; white-space:nowrap;">
+                    <i class="bi bi-controller me-2"></i> Участвовать
+                </a>
+            </div>
+        </div>
+
+    </div>
+</section>
+
+<style>
+/* ===== ПОДИУМ ===== */
+.podium-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    gap: 16px;
+}
+
+.podium-card {
+    display: flex; flex-direction: column; align-items: center;
+    position: relative; border-radius: 24px;
+    padding: 28px 20px 0;
+    width: 220px; flex-shrink: 0;
+    border: 1px solid rgba(255,255,255,0.06);
+    overflow: hidden;
+    background: #141a24;
+}
+
+/* Цвета карточек */
+.podium-gold   { border-color: rgba(240,179,28,0.25); background: linear-gradient(180deg, rgba(240,179,28,0.07) 0%, #141a24 60%); }
+.podium-silver { border-color: rgba(148,163,184,0.2);  background: linear-gradient(180deg, rgba(148,163,184,0.06) 0%, #141a24 60%); }
+.podium-bronze { border-color: rgba(180,120,60,0.2);   background: linear-gradient(180deg, rgba(180,120,60,0.06) 0%, #141a24 60%); }
+
+/* Центральная карточка чуть выше */
+.podium-center { margin-bottom: 16px; }
+
+/* Значок ранга */
+.podium-rank-badge {
+    position: absolute; top: 14px; right: 14px;
+    width: 28px; height: 28px; border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.8rem; font-weight: 800;
+}
+.gold-badge   { background: rgba(240,179,28,0.2); color: #f0b31c; }
+.silver-badge { background: rgba(148,163,184,0.15); color: #94a3b8; }
+.bronze-badge { background: rgba(180,120,60,0.15); color: #b4783c; }
+
+/* Аватар */
+.podium-avatar-wrap { position: relative; margin-bottom: 12px; }
+.podium-avatar {
+    width: 72px; height: 72px; border-radius: 50%; object-fit: cover;
+    border: 3px solid rgba(255,255,255,0.1);
+}
+.podium-avatar-lg { width: 88px; height: 88px; }
+.podium-avatar-fallback {
+    width: 72px; height: 72px; border-radius: 50%;
+    background: #1c2330;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.4rem; font-weight: 800; color: #6a758b;
+    border: 3px solid rgba(255,255,255,0.07);
+}
+.podium-avatar-fallback-lg { width: 88px; height: 88px; font-size: 1.8rem; }
+
+.gold-ring .podium-avatar, .gold-ring .podium-avatar-fallback { border-color: #f0b31c; box-shadow: 0 0 24px rgba(240,179,28,0.4); }
+.silver-ring .podium-avatar, .silver-ring .podium-avatar-fallback { border-color: #94a3b8; }
+.bronze-ring .podium-avatar, .bronze-ring .podium-avatar-fallback { border-color: #b4783c; }
+
+.gold-glow {
+    position: absolute; inset: -4px; border-radius: 50%;
+    box-shadow: 0 0 40px rgba(240,179,28,0.3);
+    pointer-events: none;
+}
+
+/* Корона */
+.podium-crown {
+    font-size: 1.2rem; margin-bottom: 6px;
+}
+.gold-crown   { color: #f0b31c; }
+.silver-crown { color: #94a3b8; }
+.bronze-crown { color: #b4783c; }
+
+/* Имя и статистика */
+.podium-name { font-weight: 800; font-size: 1rem; color: #e8edf5; margin-bottom: 4px; text-align: center; }
+.podium-name-gold { font-size: 1.1rem; color: #f0b31c; }
+.podium-wins { font-size: 0.82rem; color: #6a758b; margin-bottom: 3px; }
+.podium-wins-gold { color: #f0b31c; font-weight: 600; }
+.podium-prize { font-size: 0.8rem; color: #4ade80; margin-bottom: 8px; }
+
+/* Пьедестал */
+.podium-stand {
+    width: 100%; text-align: center;
+    font-size: 1.4rem; font-weight: 900;
+    padding: 14px 0 16px;
+    margin-top: 12px;
+    border-top: 1px solid rgba(255,255,255,0.05);
+}
+.gold-stand   { color: rgba(240,179,28,0.2); }
+.silver-stand { color: rgba(148,163,184,0.15); }
+.bronze-stand { color: rgba(180,120,60,0.12); }
+
+/* ===== ТАБЛИЦА 4–10 ===== */
+.leaders-table-wrap {
+    background: #141a24;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 20px; overflow: hidden;
+}
+.leaders-table {
+    width: 100%; border-collapse: collapse;
+}
+.leaders-table thead tr {
+    background: rgba(255,255,255,0.02);
+    border-bottom: 1px solid rgba(255,255,255,0.06);
+}
+.leaders-table th {
+    padding: 14px 20px; font-size: 0.78rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.06em; color: #4a5368;
+}
+.leaders-row {
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+    transition: background 0.2s;
+}
+.leaders-row:last-child { border-bottom: none; }
+.leaders-row:hover { background: rgba(255,255,255,0.025); }
+.leaders-row td { padding: 14px 20px; vertical-align: middle; }
+
+.leaders-rank-num { font-size: 0.92rem; font-weight: 700; color: #4a5368; }
+.leaders-player { display: flex; align-items: center; gap: 12px; }
+.leaders-avatar {
+    width: 38px; height: 38px; border-radius: 50%; object-fit: cover;
+    border: 2px solid rgba(255,255,255,0.06); flex-shrink: 0;
+}
+.leaders-avatar-fallback {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: #1c2330; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.95rem; font-weight: 700; color: #4a5368;
+    border: 2px solid rgba(255,255,255,0.05);
+}
+.leaders-username { font-weight: 700; font-size: 0.95rem; color: #e8edf5; }
+.leaders-country {
+    font-size: 0.75rem; color: #4a5368;
+    background: rgba(255,255,255,0.04);
+    border-radius: 6px; padding: 2px 8px;
+}
+.leaders-wins-badge {
+    display: inline-flex; align-items: center;
+    background: rgba(240,179,28,0.08);
+    border: 1px solid rgba(240,179,28,0.15);
+    border-radius: 8px; padding: 4px 12px;
+    font-size: 0.85rem; font-weight: 700; color: #f0b31c;
+}
+.leaders-prize { font-size: 0.9rem; font-weight: 700; color: #4ade80; }
+
+/* ===== CTA БЛОК ===== */
+.leaders-cta {
+    background: linear-gradient(135deg, rgba(240,179,28,0.08) 0%, rgba(212,143,26,0.04) 100%);
+    border: 1px solid rgba(240,179,28,0.15);
+    border-radius: 24px; padding: 32px 36px;
+}
+.leaders-cta-inner { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.leaders-cta-icon {
+    width: 60px; height: 60px; border-radius: 18px;
+    background: rgba(240,179,28,0.12);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.6rem; color: #f0b31c; flex-shrink: 0;
+}
+.leaders-cta-content { flex: 1; min-width: 220px; }
+.leaders-cta-title { font-size: 1.1rem; font-weight: 800; color: #e8edf5; margin-bottom: 6px; }
+.leaders-cta-text { font-size: 0.88rem; color: #6a758b; line-height: 1.65; }
+
+/* Адаптив */
+@media (max-width: 640px) {
+    .podium-row { flex-wrap: wrap; align-items: stretch; }
+    .podium-card { width: 100%; max-width: 280px; }
+    .podium-center { margin-bottom: 0; order: -1; }
+    .leaders-cta-inner { flex-direction: column; text-align: center; }
+    .leaders-cta-icon { margin: 0 auto; }
+}
+</style>
+
+{% endblock %}
